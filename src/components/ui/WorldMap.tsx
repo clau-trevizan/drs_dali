@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MoveHorizontal } from 'lucide-react';
 import { Dialog, DialogPortal, DialogOverlay } from '@/components/ui/dialog';
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useTranslation } from '@/hooks/useTranslation';
@@ -22,6 +23,7 @@ interface CityPosition {
 }
 
 interface CityWithResponsive {
+  nameKey?: string;
   name: string;
   position: CityPosition;
   info: {
@@ -37,6 +39,7 @@ interface CityWithResponsive {
 const cities: CityWithResponsive[] = [
   {
     name: 'Dublin',
+    nameKey: 'worldmap.dublin',
     position: {
       desktop: { x: '39.5vw', y: '14.5vw' },
       mobile: { x: '420px', y: '150px' }
@@ -59,6 +62,7 @@ const cities: CityWithResponsive[] = [
   },
   {
     name: 'Uruguai',
+    nameKey: 'worldmap.uruguay',
     position: {
       desktop: { x: '26.5vw', bottom: '7vw' },
       mobile: { x: '288px', bottom: '60px' }
@@ -121,6 +125,7 @@ export function WorldMap() {
   const { t } = useTranslation();
   const [selectedCity, setSelectedCity] = useState<CityWithResponsive | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [canScroll, setCanScroll] = useState(false);
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
   // Check if mobile on mount and resize
@@ -133,12 +138,16 @@ export function WorldMap() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Scroll to the right on mobile for better initial view
   React.useEffect(() => {
-    if (isMobile && scrollContainerRef.current) {
-      // Scroll 80px to the right for better initial positioning
-      scrollContainerRef.current.scrollLeft = 80;
-    }
+    const container = scrollContainerRef.current;
+    if (!isMobile || !container) return;
+
+    container.scrollLeft = 80;
+    const observer = new ResizeObserver(() => {
+      setCanScroll(container.scrollWidth > container.clientWidth);
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
   }, [isMobile]);
 
   const getPosition = (city: CityWithResponsive) => {
@@ -147,6 +156,12 @@ export function WorldMap() {
 
   return (
     <>
+      {isMobile && canScroll && (
+        <div className="mb-4 flex items-center justify-center gap-2 text-sm font-medium text-[#274B41] lg:hidden">
+          <MoveHorizontal aria-hidden="true" size={24} />
+          <span>{t('worldmap.swipe')}</span>
+        </div>
+      )}
       {/* Container with horizontal scroll on mobile */}
       <div
         ref={scrollContainerRef}
@@ -160,13 +175,14 @@ export function WorldMap() {
         >
           <img
             src="/images/mapa.svg"
-            alt="Mapa de cobertura mundial"
+            alt={t('worldmap.alt')}
             className="w-full h-auto"
           />
 
           {/* Pins clicáveis */}
           {cities.map((city) => {
             const pos = getPosition(city);
+            const location = city.nameKey ? t(city.nameKey) : city.name;
             return (
               <button
                 key={city.name}
@@ -181,7 +197,7 @@ export function WorldMap() {
                   marginLeft: '-12.5px',
                   marginTop: pos.y ? '-12.5px' : 'auto'
                 }}
-                aria-label={`Ver informações sobre ${city.name}`}
+                aria-label={t('worldmap.info').replace('{location}', location)}
               >
                 {/* Pin visual */}
                 <div className="relative w-full h-full">

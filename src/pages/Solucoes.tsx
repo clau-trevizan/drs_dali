@@ -25,8 +25,8 @@ export default function Solucoes() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-background">
-        <div className="drs-container py-8 md:py-12">
+      <section className="page-banner relative overflow-hidden bg-background">
+        <div className="drs-container pt-8 md:pt-12">
           <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
             <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
               <img src={heroSolucoes} alt="Clinical Trial Services" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -43,12 +43,12 @@ export default function Solucoes() {
       </section>
 
       {/* Text Blocks + Table Section */}
-      <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+      <section className="!pb-0 bg-white overflow-hidden relative">
         <img src={flutuante2} alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
         <div className="drs-container">
           <div className="grid grid-cols-12">
-            <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-              <div className="flex flex-col gap-4 md:gap-6 mb-8 md:mb-12">
+            <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+              <div className="px-8 md:px-2 lg:px-0 flex flex-col gap-4 md:gap-6 mb-8 md:mb-12">
                 <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] lg:leading-[1.5]" style={{ color: '#000', fontWeight: 400 }}>
                   {t('solucoes.text1')}
                 </p>
@@ -72,9 +72,9 @@ export default function Solucoes() {
       </section>
 
       {/* CTS Section */}
-      <section className="py-16 bg-white relative">
+      <section className="!pt-12 lg:!pt-4 pb-16 bg-white relative">
         <div className="drs-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
               {/* Desktop SVG */}
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 847 564" fill="none" className="hidden lg:block w-full h-auto svg-desk-1">
@@ -94,7 +94,7 @@ export default function Solucoes() {
               </svg>
               {/* Mobile SVG */}
               <a href="/areas/cts" className="block lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="w-full h-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="mobile-panel-svg w-full h-auto">
                   <path d="M56.1159 655.315L56.1121 685.886C56.1121 700.819 44.0226 712.922 29.1075 712.922H-14.2189C-30.6643 712.922 -44 699.574 -44 683.106L-44 114.169C-44 98.9857 -31.7099 86.6802 -16.5447 86.6802H2.97623C17.4098 86.6802 29.1075 74.9651 29.1075 60.5184V27.2567C29.1075 12.2046 41.2941 0 56.3324 0L378.218 9.44393e-05C394.664 9.44393e-05 408 13.3482 408 29.8165L408 599.77C408 615.914 394.929 629 378.804 629L210.385 629H82.4003C67.8846 629 56.1159 640.782 56.1159 655.315Z" fill="#F39325"/>
                   <rect x="40" y="510" width="347" height="70" rx="10" fill="#274B41" style={{ cursor: 'pointer' }}/>
                   <path d="M84.1116 494.727L89.6449 500.213L89.6911 500.256C89.8763 500.439 89.984 500.682 90 500.968L89.9991 501.064C89.9856 501.29 89.899 501.507 89.7284 501.701L89.6638 501.767L84.1116 507.274C83.701 507.681 83.0371 507.681 82.6265 507.274C82.2135 506.864 82.2135 506.198 82.6265 505.789L86.4601 501.986L71.0524 501.987C70.4721 501.987 70 501.519 70 500.939C70 500.359 70.4721 499.891 71.0523 499.891L86.3364 499.89L82.6265 496.212C82.2135 495.802 82.2135 495.136 82.6265 494.727C83.0371 494.319 83.701 494.319 84.1116 494.727Z" fill="white" style={{ transform: 'translateY(42px)'}}/>
@@ -110,7 +110,7 @@ export default function Solucoes() {
                 </svg>
               </a>
             </div>
-            <div className="lg:col-span-4 flex flex-col justify-end">
+            <div className="max-lg:mt-[calc(1rem-16%)] lg:col-span-4 flex flex-col justify-end">
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 422 379" fill="none" className="w-full h-auto">
                 <path d="M341.007 377.761C352.778 377.761 362.317 368.204 362.317 356.415V329.757C362.318 317.903 371.912 308.29 383.752 308.289H399.392C411.264 308.289 420.887 298.652 420.888 286.759V23.8967C420.888 10.9733 410.427 0.500244 397.528 0.500244H271.695C260.023 0.500244 250.561 9.97586 250.561 21.6682V46.6702H250.552C250.287 58.3623 240.739 67.761 229 67.761H228.998L23.3887 66.762C10.7482 66.7626 0.5 77.0253 0.5 89.6877V353.365C0.500217 366.288 10.9583 376.761 23.8594 376.761H23.8613L341.007 377.761Z" stroke="#F39325"/>
                 <text className="corrido" x="50" y="146" fontSize="20" fontWeight="700" fill="#000000">{t('solucoes.cts.diff.title')}</text>
@@ -128,8 +128,8 @@ export default function Solucoes() {
       {/* PCS Section */}
       <section className="py-16 bg-white relative">
         <div className="drs-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-4 flex flex-col justify-end order-2 lg:order-1">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
+            <div className="max-lg:mt-[calc(1rem-16%)] lg:col-span-4 flex flex-col justify-end order-2 lg:order-1">
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 422 379" fill="none" className="block w-full h-auto svg-desk-2">
                 <path d="M80.3811 377.761C68.6104 377.761 59.0706 368.204 59.0706 356.415V329.757C59.0704 317.903 49.476 308.29 37.636 308.289H21.9963C10.124 308.289 0.500487 298.652 0.500244 286.759V23.8967C0.500277 10.9733 10.9614 0.500244 23.8596 0.500244H149.693C161.365 0.500244 170.827 9.97586 170.827 21.6682V46.6702H170.836C171.101 58.3623 180.649 67.761 192.388 67.761H192.39L397.999 66.762C410.64 66.7626 420.888 77.0253 420.888 89.6877V353.365C420.888 366.288 410.43 376.761 397.529 376.761H397.527L80.3811 377.761Z" stroke="#15AF97"/>
                 <text className="corrido" x="80" y="115" fontSize="20" fontWeight="700" fill="#000000">{t('solucoes.pcs.diff.title')}</text>
@@ -163,7 +163,7 @@ export default function Solucoes() {
               </svg>
               {/* Mobile SVG */}
               <a href="/areas/pcs" className="block lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 409 713" fill="none" className="w-full h-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 409 713" fill="none" className="mobile-panel-svg w-full h-auto">
                   <path d="M351.884 655.315L351.888 685.886C351.888 700.819 363.977 712.922 378.893 712.922H422.219C438.664 712.922 452 699.574 452 683.106L452 114.169C452 98.9857 439.71 86.6802 424.545 86.6802H405.024C390.59 86.6802 378.893 74.9651 378.893 60.5184V27.2567C378.893 12.2046 366.706 0 351.668 0L29.7819 9.44393e-05C13.3365 9.44393e-05 0.000244141 13.3482 0.000244141 29.8165L0 599.77C0 615.914 13.0712 629 29.1957 629L197.615 629H325.6C340.115 629 351.884 640.782 351.884 655.315Z" fill="#15AF97" />
                   <text className="titulos" x="22" y="130" fontSize="30" fontWeight="900" fill="#000000">Patient Centric </text>
                   <text className="titulos" x="22" y="165" fontSize="30" fontWeight="900" fill="#000000">Services - PCS</text>
@@ -187,7 +187,7 @@ export default function Solucoes() {
       {/* TIS Section */}
       <section className="py-16 bg-white relative">
         <div className="drs-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
               {/* Desktop SVG */}
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 847 564" fill="none" className="hidden lg:block w-full h-auto svg-desk-3">
@@ -206,7 +206,7 @@ export default function Solucoes() {
               </svg>
               {/* Mobile SVG */}
               <a href="/areas/tis" className="block lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="w-full h-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="mobile-panel-svg w-full h-auto">
                   <path d="M56.1159 655.315L56.1121 685.886C56.1121 700.819 44.0226 712.922 29.1075 712.922H-14.2189C-30.6643 712.922 -44 699.574 -44 683.106L-44 114.169C-44 98.9857 -31.7099 86.6802 -16.5447 86.6802H2.97623C17.4098 86.6802 29.1075 74.9651 29.1075 60.5184V27.2567C29.1075 12.2046 41.2941 0 56.3324 0L378.218 9.44393e-05C394.664 9.44393e-05 408 13.3482 408 29.8165L408 599.77C408 615.914 394.929 629 378.804 629L210.385 629H82.4003C67.8846 629 56.1159 640.782 56.1159 655.315Z" fill="#F39325"/>
                   <text className="titulos" x="40" y="150" fontSize="30" fontWeight="900" fill="#000000">Thermo Integrated</text>
                   <text className="titulos" x="40" y="185" fontSize="30" fontWeight="900" fill="#000000">Services – TIS</text>
@@ -224,7 +224,7 @@ export default function Solucoes() {
                 </svg>
               </a>
             </div>
-            <div className="lg:col-span-4 flex flex-col justify-end">
+            <div className="max-lg:mt-[calc(1rem-16%)] lg:col-span-4 flex flex-col justify-end">
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 422 405" fill="none" className="block w-full h-auto">
                 <path d="M341.007 404.251C352.778 404.251 362.317 394.694 362.317 382.905V356.247C362.318 344.393 371.912 334.78 383.752 334.779H399.392C411.264 334.779 420.887 325.142 420.888 313.249V23.8965C420.887 10.9733 410.426 0.5 397.528 0.5H271.695C260.023 0.5 250.561 9.97645 250.561 21.6689V46.6709H250.552C250.29 58.1774 241.039 67.4624 229.557 67.7539L229 67.7607H228.998L23.3887 66.7617C10.7483 66.7624 0.500181 77.0252 0.5 89.6875V379.854C0.500217 392.778 10.9583 403.251 23.8594 403.251H23.8613L341.007 404.251Z" stroke="#F39325"/>
                 <text className="corrido" x="50" y="100" fontSize="20" fontWeight="700" fill="#000000">{t('solucoes.tis.diff.title')}</text>
@@ -260,7 +260,7 @@ export default function Solucoes() {
             {t('home.drs360section.title')}
           </h2>
           <Link to="/drs-360">
-            <img src={bannerMobile} alt="DRS 360" className="w-full h-auto" />
+            <img src={bannerMobile} alt={t('home.drs360section.alt')} className="w-full h-auto" />
           </Link>
         </div>
       </section>

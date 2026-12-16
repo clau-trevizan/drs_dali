@@ -6,6 +6,7 @@ import drs360Final from '@/assets/drs360-final-nova.png';
 import img360 from '@/assets/img-360.png';
 import cantoVerde from '@/assets/canto-verde.jpg';
 import flutuante2 from '@/assets/flutuante2.svg';
+import { MobileCardNavigation } from '@/components/ui/MobileCardNavigation';
 import arrowSlide from '@/assets/arrow-slide.svg';
 import { useState, useRef } from 'react';
 import { SolutionModal, SolutionModalData } from '@/components/ui/SolutionModal';
@@ -76,8 +77,8 @@ export default function DRS360() {
     <Layout>
     <div className="drs360-page">
     {/* Hero Section */}
-    <section className="relative overflow-hidden bg-background">
-    <div className="drs-container py-8 md:py-12">
+    <section className="page-banner relative overflow-hidden bg-background">
+    <div className="drs-container pt-8 md:pt-12">
     <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
     <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
     <img src={drs360Hero} alt="DRS 360" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -93,12 +94,12 @@ export default function DRS360() {
     </section>
 
     {/* Text Blocks Section */}
-    <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+    <section className="!pb-0 bg-white overflow-hidden relative">
     <img src={flutuante2} alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-    <div className="flex flex-col gap-6">
+    <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+    <div className="px-8 md:px-2 lg:px-0 flex flex-col gap-6">
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }} dangerouslySetInnerHTML={{ __html: t('drs360.text1') }} />
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('drs360.text2')}</p>
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 900, lineHeight: '1.5' }}>{t('drs360.text3')}</p>
@@ -109,7 +110,7 @@ export default function DRS360() {
     </section>
 
     {/* Nossas Funcionalidades Section */}
-    <section className="py-8 bg-white">
+    <section className="!pt-12 lg:!pt-16 pb-8 bg-white">
     <div className="drs-container">
     <div className="grid grid-cols-12">
     <div className="col-span-12 lg:col-start-2 lg:col-span-10">
@@ -267,10 +268,7 @@ export default function DRS360() {
     );
   })}
   </Swiper>
-  <div className="flex gap-4 mt-4 justify-center pl-[60px]">
-  <button onClick={() => functionalitiesSwiperRef.current?.slidePrev()} className="transition-opacity rotate-180" style={{ opacity: activeFuncSlide === 0 ? 0.6 : 1 }}><img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px]" /></button>
-  <button onClick={() => functionalitiesSwiperRef.current?.slideNext()} className="transition-opacity" style={{ opacity: activeFuncSlide === 5 ? 0.6 : 1 }}><img src={arrowSlide} alt="Next" className="w-[50px] h-[38px]" /></button>
-  </div>
+  <MobileCardNavigation swiperRef={functionalitiesSwiperRef} active={activeFuncSlide} count={6} />
   </div>
   </div>
   </div>
@@ -369,8 +367,8 @@ export default function DRS360() {
   <text className="botao" x="209" y="454" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.bullet4b')}</text>
   </svg>
   </div>
-  <div className="col-span-12 lg:hidden px-4">
-  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="w-full h-auto">
+  <div className="col-span-12 lg:hidden">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="mobile-panel-svg w-full h-auto">
   <path d="M56.1159 655.315L56.1121 685.886C56.1121 700.819 44.0226 712.922 29.1075 712.922H-14.2189C-30.6643 712.922 -44 699.574 -44 683.106L-44 114.169C-44 98.9857 -31.7099 86.6802 -16.5447 86.6802H2.97623C17.4098 86.6802 29.1075 74.9651 29.1075 60.5184V27.2567C29.1075 12.2046 41.2941 0 56.3324 0L378.218 9.44393e-05C394.664 9.44393e-05 408 13.3482 408 29.8165L408 599.77C408 615.914 394.929 629 378.804 629L210.385 629H82.4003C67.8846 629 56.1159 640.782 56.1159 655.315Z" fill="#F39325"></path>
   <text className="titulos" x="40" y="120" fontSize="30" fontWeight="900" fill="#000000">{t('drs360.security.mobile.title1')}</text>
   <text className="titulos" x="40" y="155" fontSize="30" fontWeight="900" fill="#000000">{t('drs360.security.mobile.title2')}</text>
@@ -386,8 +384,9 @@ export default function DRS360() {
   <text className="botao2" x="40" y="485" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet3')}</text>
   <text className="botao2" x="52" y="513" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet3b')}</text>
   <text className="botao2" x="52" y="540" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.bullet3b')}</text>
-  <text className="botao2" x="40" y="568" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet4')}</text>
-  <text className="botao2" x="52" y="595" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet4b')}</text>
+  <text className="botao2" x="40" y="565" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet4')}</text>
+  <text className="botao2" x="52" y="589" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet4b')}</text>
+  <text className="botao2" x="52" y="612" fontSize="20" fontWeight="400" fill="#000000">{t('drs360.security.mobile.bullet4c')}</text>
   </svg>
   </div>
   </div>

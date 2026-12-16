@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 
 export type Language = 'pt' | 'en' | 'es';
 
+const documentLanguages: Record<Language, string> = { pt: 'pt-BR', en: 'en-US', es: 'es' };
+
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
@@ -281,6 +283,15 @@ export const translations: Translations = {
     'quality.title': 'Política de Qualidade',
 
     // WorldMap
+    'home.drs360section.alt': 'DRS 360 - Saiba mais',
+    'worldmap.alt': 'Mapa de cobertura mundial',
+    'worldmap.info': 'Ver informações sobre {location}',
+    'worldmap.dublin': 'Dublin',
+    'worldmap.uruguay': 'Uruguai',
+    'carousel.previous': 'Anterior',
+    'carousel.next': 'Próximo',
+    'carousel.goTo': 'Ir para o cartão {number}',
+    'worldmap.swipe': 'Deslize o mapa para os lados',
     'worldmap.close': 'Fechar',
     'worldmap.filial.brasilia': 'Filial Brasília (DF)',
     'worldmap.filial.campinas': 'Filial Campinas',
@@ -291,7 +302,7 @@ export const translations: Translations = {
     'solucoes.pcs.diff.item1b': 'com precisão e qualidade clínica.',
     'solucoes.pcs.diff.item2': '• Maior adesão e menos perdas ao',
     'solucoes.pcs.diff.item2b': 'longo do tratamento.',
-    'solucoes.pcs.diff.item3': '• Atendimento humanizado integrado à',
+    'solucoes.pcs.diff.item3': '• Central de relacionamento integrada à',
     'solucoes.pcs.diff.item3b': 'logística especializada.',
     'solucoes.pcs.diff.item4': '• Acompanhamento individualizado com',
     'solucoes.pcs.diff.item4b': 'DRS 360.',
@@ -438,7 +449,8 @@ export const translations: Translations = {
     'drs360.security.mobile.bullet3': '• Dashboard por estudo clínico,',
     'drs360.security.mobile.bullet3b': 'programa de paciente ou projeto',
     'drs360.security.mobile.bullet4': '• Compliance FDA, EMA, ANVISA e',
-    'drs360.security.mobile.bullet4b': 'ANMAT, LGPD/GDPR, ISO27001/27701',
+    'drs360.security.mobile.bullet4b': 'ANMAT, LGPD/GDPR,',
+    'drs360.security.mobile.bullet4c': 'ISO27001/27701',
 
     // DRS360 Page - Access Section
     'drs360.access.title': 'Acesse agora a plataforma DRS 360.',
@@ -732,6 +744,14 @@ export const translations: Translations = {
     'pcs.svg8.desc4': '',
     'pcs.svg8.desc5': '',
 
+    'pcs.svg9.line1': 'Central de',
+    'pcs.svg9.line2': 'Relacionamento',
+    'pcs.svg9.line3': 'Especializada',
+    'pcs.svg9.desc1': 'O paciente no centro de toda jornada,',
+    'pcs.svg9.desc2': 'com uma central dedicada e',
+    'pcs.svg9.desc3': 'profissionais da área da saúde.',
+    'pcs.svg9.desc4': '',
+
     // PCS Solution Modal keys
     'pcs.sol1.title': 'Programa de Suporte ao Paciente (PSP)',
     'pcs.sol1.desc': 'Gestão integral de programas de suporte para pacientes em tratamento contínuo, com foco em adesão, orientação e acompanhamento.',
@@ -819,6 +839,20 @@ export const translations: Translations = {
     'pcs.sol8.dest1':'Comodidade e segurança para o cliente final ',
     'pcs.sol8.dest2':'Garantia de integridade do produto ',
     'pcs.sol8.dest3':'Eficiência na última milha da entrega',
+
+    'pcs.sol9.title': 'Central de Relacionamento Especializada',
+    'pcs.sol9.desc': 'O paciente no centro de toda jornada, com uma central dedicada e profissionais da área da saúde.',
+    'pcs.sol9.dif1': 'Central omnichannel com atendimento via 0800, WhatsApp, e-mail e site integrados',
+    'pcs.sol9.dif2': 'Atendimento ativo e receptivo durante toda a jornada do paciente',
+    'pcs.sol9.dif3': 'Equipe qualificada de profissionais da área da saúde',
+    'pcs.sol9.dif4': 'Processos auditáveis e aderentes à LGPD',
+    'pcs.sol9.dif5': 'Farmacovigilância e relato de eventos adversos no prazo regulatório',
+    'pcs.sol9.dif6': 'Suporte na implantação e estabilização da operação',
+    'pcs.sol9.dest1': 'Apoio no acesso ao tratamento, incluindo cobertura, autorização e obtenção',
+    'pcs.sol9.dest2': 'Gestão integrada de laboratórios, clínicas e parceiros logísticos',
+    'pcs.sol9.dest3': 'Envio de kits, materiais e insumos ao paciente',
+    'pcs.sol9.dest4': 'Serviços de enfermagem, incluindo aplicação, orientação e visitas',
+    'pcs.sol9.dest5': 'Acompanhamento do tratamento, com monitoramento de adesão e persistência',
 
     // TIS SVG text keys
     'tis.svg1.line1': 'Cadeia Fria e',
@@ -1173,6 +1207,15 @@ export const translations: Translations = {
     'quality.title': 'Quality Policy',
 
     // WorldMap
+    'home.drs360section.alt': 'DRS 360 - Learn more',
+    'worldmap.alt': 'Global coverage map',
+    'worldmap.info': 'View information about {location}',
+    'worldmap.dublin': 'Dublin',
+    'worldmap.uruguay': 'Uruguay',
+    'carousel.previous': 'Previous',
+    'carousel.next': 'Next',
+    'carousel.goTo': 'Go to card {number}',
+    'worldmap.swipe': 'Swipe left or right on the map',
     'worldmap.close': 'Close',
     'worldmap.filial.brasilia': 'Brasília (DF) branch',
     'worldmap.filial.campinas': 'Campinas branch',
@@ -1183,7 +1226,7 @@ export const translations: Translations = {
     'solucoes.pcs.diff.item1b': 'ensuring precision and clinical excellence.',
     'solucoes.pcs.diff.item2': '• Increased adherence and reduced',
     'solucoes.pcs.diff.item2b': 'treatment losses.',
-    'solucoes.pcs.diff.item3': '• Humanized care seamlessly integrated',
+    'solucoes.pcs.diff.item3': '• Contact center integrated',
     'solucoes.pcs.diff.item3b': 'with specialized logistics.',
     'solucoes.pcs.diff.item4': '•  Individualized monitoring powered',
     'solucoes.pcs.diff.item4b': 'by DRS360.',
@@ -1349,8 +1392,9 @@ export const translations: Translations = {
     'drs360.security.mobile.bullet3': '• Dashboard by clinical study,',
     'drs360.security.mobile.bullet3b': 'patient program or logistics project',
 
-    'drs360.security.mobile.bullet4': '• Compliance FDA, EMA, ANVIS e ANMAT,',
-    'drs360.security.mobile.bullet4b': 'LGPD/GDPR, ISO27001/27701',
+    'drs360.security.mobile.bullet4': '• Compliance FDA, EMA, ANVIS',
+    'drs360.security.mobile.bullet4b': 'e ANMAT, LGPD/GDPR,',
+    'drs360.security.mobile.bullet4c': 'ISO27001/27701',
 
     'drs360.access.title': 'Access the DRS 360 platform now.',
     'drs360.access.cta': 'Click here',
@@ -1654,6 +1698,14 @@ export const translations: Translations = {
     'pcs.svg8.desc4': '',
     'pcs.svg8.desc5': '',
 
+    'pcs.svg9.line1': 'Specialized',
+    'pcs.svg9.line2': 'Patient Contact',
+    'pcs.svg9.line3': 'Center',
+    'pcs.svg9.desc1': 'Patients at the center of every journey,',
+    'pcs.svg9.desc2': 'supported by a dedicated contact',
+    'pcs.svg9.desc3': 'center and a team of healthcare',
+    'pcs.svg9.desc4': 'professionals.',
+
     'pcs.sol1.title': 'Patient Support Program (PSP)',
     'pcs.sol1.desc': 'Comprehensive management of support programs for patients undergoing continuous treatment, focused on adherence, guidance, and follow-up.',
     'pcs.sol1.dif1': 'Dedicated patient care infrastructure',
@@ -1740,6 +1792,20 @@ export const translations: Translations = {
     'pcs.sol8.dest1':'Enhanced convenience and safety for end customers ',
     'pcs.sol8.dest2':'Guaranteed product integrity and compliance with handling standards ',
     'pcs.sol8.dest3':'High efficiency in last-mile distribution',
+
+    'pcs.sol9.title': 'Specialized Patient Contact Center',
+    'pcs.sol9.desc': 'Patients at the center of every journey, supported by a dedicated contact center and a team of healthcare professionals.',
+    'pcs.sol9.dif1': 'Omnichannel contact center with integrated toll-free line (0800), WhatsApp, email and website support',
+    'pcs.sol9.dif2': 'Inbound and outbound support throughout the entire patient journey',
+    'pcs.sol9.dif3': 'Qualified team of healthcare professionals',
+    'pcs.sol9.dif4': 'Auditable processes compliant with the LGPD (Brazilian General Data Protection Law)',
+    'pcs.sol9.dif5': 'Pharmacovigilance and adverse event reporting within regulatory timelines',
+    'pcs.sol9.dif6': 'Support during operational setup and stabilization',
+    'pcs.sol9.dest1': 'Treatment access support, including coverage, authorization and procurement',
+    'pcs.sol9.dest2': 'Integrated management of laboratories, clinics and logistics partners',
+    'pcs.sol9.dest3': 'Delivery of kits, materials and supplies to patients',
+    'pcs.sol9.dest4': 'Nursing services, including medication administration, patient education and visits',
+    'pcs.sol9.dest5': 'Treatment follow-up, including adherence and persistence monitoring',
 
     // TIS SVG text keys
     'tis.svg1.line1': 'Cold Chain &',
@@ -2100,6 +2166,15 @@ export const translations: Translations = {
     'quality.title': 'Política de Qualidad',
 
     // WorldMap
+    'home.drs360section.alt': 'DRS 360 - Ver más',
+    'worldmap.alt': 'Mapa de cobertura mundial',
+    'worldmap.info': 'Ver información sobre {location}',
+    'worldmap.dublin': 'Dublín',
+    'worldmap.uruguay': 'Uruguay',
+    'carousel.previous': 'Anterior',
+    'carousel.next': 'Siguiente',
+    'carousel.goTo': 'Ir a la tarjeta {number}',
+    'worldmap.swipe': 'Desliza el mapa hacia los lados',
     'worldmap.close': 'Cerrar',
     'worldmap.filial': 'Sucursal',
     'worldmap.filial.brasilia': 'Sucursal Brasília (DF)',
@@ -2111,7 +2186,7 @@ export const translations: Translations = {
     'solucoes.pcs.diff.item1b': 'con precisión y calidad clínica.',
     'solucoes.pcs.diff.item2': '• Mayor adhesión y menos pérdidas a lo',
     'solucoes.pcs.diff.item2b': 'largo del tratamiento.',
-    'solucoes.pcs.diff.item3': '• Servicio personalizado integrado con',
+    'solucoes.pcs.diff.item3': '• Centro de contacto integrado con',
     'solucoes.pcs.diff.item3b': 'logística especializada.',
     'solucoes.pcs.diff.item4': '• Seguimiento individualizado con',
     'solucoes.pcs.diff.item4b': 'DRS 360.',
@@ -2264,7 +2339,8 @@ export const translations: Translations = {
     'drs360.security.mobile.bullet3': '• Dashboard por estudio clínico,',
     'drs360.security.mobile.bullet3b': 'programa de paciente o proyecto',
     'drs360.security.mobile.bullet4': '• Compliance FDA, EMA, ANVISA',
-    'drs360.security.mobile.bullet4b': 'e ANMAT, LGPD/GDPR, ISO27001/27701',
+    'drs360.security.mobile.bullet4b': 'e ANMAT, LGPD/GDPR,',
+    'drs360.security.mobile.bullet4c': 'ISO27001/27701',
 
     'drs360.access.title': 'Acceda ahora a la plataforma DRS 360.',
     'drs360.access.cta': 'Haga clic aquí',
@@ -2566,6 +2642,14 @@ export const translations: Translations = {
     'pcs.svg8.desc4': '',
     'pcs.svg8.desc5': '',
 
+    'pcs.svg9.line1': 'Centro de',
+    'pcs.svg9.line2': 'Atención',
+    'pcs.svg9.line3': 'Especializado',
+    'pcs.svg9.desc1': 'El paciente en el centro de todo el',
+    'pcs.svg9.desc2': 'recorrido, con un centro de atención',
+    'pcs.svg9.desc3': 'dedicado y un equipo de profesionales',
+    'pcs.svg9.desc4': 'de la salud.',
+
     'pcs.sol1.title': 'Programa de Soporte al Paciente (PSP) ',
     'pcs.sol1.desc': 'Gestión integral de programas de soporte para pacientes en tratamiento continuo, con enfoque en la adherencia, la orientación y el seguimiento.',
     'pcs.sol1.dif1': 'Estructura dedicada de atención al paciente',
@@ -2652,6 +2736,20 @@ export const translations: Translations = {
     'pcs.sol8.dest1':'Comodidad y seguridad para el cliente final',
     'pcs.sol8.dest2':'Garantía de integridad del producto',
     'pcs.sol8.dest3':'Eficiencia en la última milla de entrega',
+
+    'pcs.sol9.title': 'Centro de Atención Especializado',
+    'pcs.sol9.desc': 'El paciente en el centro de todo el recorrido, con un centro de atención dedicado y un equipo de profesionales de la salud.',
+    'pcs.sol9.dif1': 'Centro de atención omnicanal con línea gratuita (0800), WhatsApp, correo electrónico y sitio web integrados',
+    'pcs.sol9.dif2': 'Atención entrante y saliente durante todo el recorrido del paciente',
+    'pcs.sol9.dif3': 'Equipo calificado de profesionales de la salud',
+    'pcs.sol9.dif4': 'Procesos auditables y en conformidad con la LGPD (Ley General de Protección de Datos de Brasil)',
+    'pcs.sol9.dif5': 'Farmacovigilancia y notificación de eventos adversos dentro de los plazos regulatorios',
+    'pcs.sol9.dif6': 'Soporte en la implementación y estabilización de la operación',
+    'pcs.sol9.dest1': 'Apoyo en el acceso al tratamiento, incluyendo cobertura, autorización y obtención',
+    'pcs.sol9.dest2': 'Gestión integrada de laboratorios, clínicas y socios logísticos',
+    'pcs.sol9.dest3': 'Envío de kits, materiales e insumos al paciente',
+    'pcs.sol9.dest4': 'Servicios de enfermería, incluyendo administración de medicamentos, orientación y visitas',
+    'pcs.sol9.dest5': 'Seguimiento del tratamiento, con monitoreo de la adherencia y la persistencia',
 
     // TIS SVG + modal keys
     'tis.svg1.line1': 'Embalajes',
@@ -2772,6 +2870,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   // Add language class to body + persist to localStorage
   useEffect(() => {
+    document.documentElement.lang = documentLanguages[language];
     document.body.classList.remove('ingles', 'espanhol');
     if (language === 'en') {
       document.body.classList.add('ingles');

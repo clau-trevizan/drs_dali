@@ -6,7 +6,7 @@ import imgSingle from '@/assets/img_single.png';
 import img360 from '@/assets/img-360.png';
 import cantoVerde from '@/assets/canto-verde.jpg';
 import flutuante2 from '@/assets/flutuante2.svg';
-import arrowSlide from '@/assets/arrow-slide.svg';
+import { MobileCardNavigation } from '@/components/ui/MobileCardNavigation';
 import { useState, useRef } from 'react';
 import { SolutionModal, SolutionModalData } from '@/components/ui/SolutionModal';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -70,8 +70,8 @@ export default function CTS() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-background">
-        <div className="drs-container py-8 md:py-12">
+      <section className="page-banner relative overflow-hidden bg-background">
+        <div className="drs-container pt-8 md:pt-12">
           <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
             {/* Image Side - Left */}
             <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
@@ -120,7 +120,7 @@ export default function CTS() {
       </section>
 
       {/* Text Blocks + Image Section */}
-      <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+      <section className="!pb-0 bg-white overflow-hidden relative">
         <img
           src={flutuante2}
           alt="Decorativo"
@@ -129,8 +129,8 @@ export default function CTS() {
         />
         <div className="drs-container">
           <div className="grid grid-cols-12">
-            <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-              <div className="flex flex-col gap-4 md:gap-6 mb-8 md:mb-12">
+            <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+              <div className="px-8 md:px-2 lg:px-0 flex flex-col gap-4 md:gap-6 mb-8 md:mb-12">
                 <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] lg:leading-[1.5]" style={{ color: '#000', fontWeight: 400 }}>
                   {t('cts.text1')}
                 </p>
@@ -152,7 +152,7 @@ export default function CTS() {
       </section>
 
       {/* Nossas Soluções Tag Section */}
-      <section className="py-8 bg-white">
+      <section className="!pt-12 lg:!pt-16 pb-8 bg-white">
         <div className="drs-container">
           <div className="grid grid-cols-12">
             <div className="col-span-12 lg:col-start-2 lg:col-span-10">
@@ -187,7 +187,7 @@ export default function CTS() {
                     <text className="botao" x="23" y="235" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg1.desc3')}</text>
                     <text className="botao" x="23" y="260" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg1.desc4')}</text>
                     <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(0)}/>
-                    <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(0)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(0)}>{t('saibamais')}</text>
                   </svg>
                 </div>
 
@@ -202,7 +202,7 @@ export default function CTS() {
                     <text className="botao" x="43" y="226" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg2.desc3')}</text>
                     <text className="botao" x="43" y="251" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg2.desc4')}</text>
                     <rect x="269" y="326" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(1)}/>
-                    <text className="botao cursor-pointer" x="292" y="353" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(1)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="352" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(1)}>{t('saibamais')}</text>
                   </svg>
                 </div>
 
@@ -217,7 +217,7 @@ export default function CTS() {
                     <text className="botao" x="43" y="226" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg3.desc1')}</text>
                     <text className="botao" x="43" y="251" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg3.desc2')}</text>
                     <rect x="269" y="326" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(2)}/>
-                    <text className="botao cursor-pointer" x="292" y="353" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(2)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="352" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(2)}>{t('saibamais')}</text>
                   </svg>
                 </div>
 
@@ -232,7 +232,7 @@ export default function CTS() {
                     <text className="botao" x="43" y="216" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg4.desc2')}</text>
                     <text className="botao" x="43" y="241" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg4.desc3')}</text>
                     <rect x="269" y="326" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(3)}/>
-                    <text className="botao cursor-pointer" x="292" y="353" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(3)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="352" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(3)}>{t('saibamais')}</text>
                   </svg>
                 </div>
 
@@ -246,7 +246,7 @@ export default function CTS() {
                     <text className="botao" x="43" y="201" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg5.desc2')}</text>
                     <text className="botao" x="43" y="226" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg5.desc3')}</text>
                     <rect x="269" y="326" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(4)}/>
-                    <text className="botao cursor-pointer" x="292" y="353" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(4)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="352" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(4)}>{t('saibamais')}</text>
                   </svg>
                 </div>
 
@@ -261,7 +261,7 @@ export default function CTS() {
                     <text className="botao" x="43" y="206" fontSize="20" fontWeight="400" fill="#008C79">{t('cts.svg6.desc3')}</text>
 
                     <rect x="269" y="326" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(5)}/>
-                    <text className="botao cursor-pointer" x="292" y="353" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(5)}>{t('saibamais')}</text>
+                    <text className="botao cursor-pointer" x="336.5" y="352" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(5)}>{t('saibamais')}</text>
                   </svg>
                 </div>
               </div>
@@ -291,30 +291,14 @@ export default function CTS() {
                           <text className="botao" x="23" y="235" fontSize="20" fontWeight="400" fill="#008C79">{t(`cts.svg${i+1}.desc3`)}</text>
                           <text className="botao" x="23" y="260" fontSize="20" fontWeight="400" fill="#008C79">{t(`cts.svg${i+1}.desc4`)}</text>
                           <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(i)}/>
-                          <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
+                          <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
                         </svg>
                       </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
 
-                {/* Navigation Arrows */}
-                <div className="flex gap-4 mt-4 justify-center pl-[60px]">
-                  <button
-                    onClick={() => solutionsSwiperRef.current?.slidePrev()}
-                    className="transition-opacity rotate-180"
-                    style={{ opacity: activeSolutionSlide === 0 ? 0.6 : 1 }}
-                  >
-                    <img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px]" />
-                  </button>
-                  <button
-                    onClick={() => solutionsSwiperRef.current?.slideNext()}
-                    className="transition-opacity"
-                    style={{ opacity: activeSolutionSlide === solutionsData.length - 1 ? 0.6 : 1 }}
-                  >
-                    <img src={arrowSlide} alt="Next" className="w-[50px] h-[38px]" />
-                  </button>
-                </div>
+                <MobileCardNavigation swiperRef={solutionsSwiperRef} active={activeSolutionSlide} count={solutionsData.length} />
               </div>
             </div>
           </div>

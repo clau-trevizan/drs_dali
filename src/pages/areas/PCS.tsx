@@ -6,7 +6,7 @@ import imgPcsSingle from '@/assets/img-pcs.png';
 import img360 from '@/assets/img-360.png';
 import cantoVerde from '@/assets/canto-verde.jpg';
 import flutuante2 from '@/assets/flutuante2.svg';
-import arrowSlide from '@/assets/arrow-slide.svg';
+import { MobileCardNavigation } from '@/components/ui/MobileCardNavigation';
 import { useState, useRef } from 'react';
 import { SolutionModal, SolutionModalData } from '@/components/ui/SolutionModal';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -63,6 +63,11 @@ export default function PCS() {
       description: t('pcs.sol8.desc'),
       diferenciais: [t('pcs.sol8.dif1'), t('pcs.sol8.dif2'), t('pcs.sol8.dif3')],
       destaques: [t('pcs.sol8.dest1'), t('pcs.sol8.dest2'), t('pcs.sol8.dest3')]
+    },
+    { title: t('pcs.sol9.title'),
+      description: t('pcs.sol9.desc'),
+      diferenciais: [t('pcs.sol9.dif1'), t('pcs.sol9.dif2'), t('pcs.sol9.dif3'), t('pcs.sol9.dif4'), t('pcs.sol9.dif5'), t('pcs.sol9.dif6')],
+      destaques: [t('pcs.sol9.dest1'), t('pcs.sol9.dest2'), t('pcs.sol9.dest3'), t('pcs.sol9.dest4'), t('pcs.sol9.dest5')]
     }
   ];
 
@@ -74,8 +79,8 @@ export default function PCS() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-background">
-        <div className="drs-container py-8 md:py-12">
+      <section className="page-banner relative overflow-hidden bg-background">
+        <div className="drs-container pt-8 md:pt-12">
           <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
             <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
               <img src={imgPcs} alt="Patient Centric Services" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -92,12 +97,12 @@ export default function PCS() {
       </section>
 
       {/* Text Blocks + Image Section */}
-      <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+      <section className="!pb-0 bg-white overflow-hidden relative">
         <img src={flutuante2} alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
         <div className="drs-container">
           <div className="grid grid-cols-12">
-            <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-              <div className="flex flex-col gap-6 mb-12">
+            <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+              <div className="px-8 md:px-2 lg:px-0 flex flex-col gap-6 mb-12">
                 <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('pcs.text1')}</p>
                 <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('pcs.text2')}</p>
               </div>
@@ -108,7 +113,7 @@ export default function PCS() {
       </section>
 
       {/* Nossas Soluções Tag Section */}
-      <section className="py-8 bg-white">
+      <section className="!pt-12 lg:!pt-16 pb-8 bg-white">
         <div className="drs-container">
           <div className="grid grid-cols-12">
             <div className="col-span-12 lg:col-start-2 lg:col-span-10">
@@ -116,13 +121,14 @@ export default function PCS() {
 
               {/* Solution Blocks Grid - Desktop */}
               <div className="hidden lg:grid grid-cols-3 gap-6 mt-8">
-                {[1,2,3,4,5,6,7,8].map((i) => {
+                {solutionsData.map((_, index) => {
+                  const i = index + 1;
                   const thirdTitleLine = t(`pcs.svg${i}.line3`);
                   const hasThirdTitleLine = thirdTitleLine !== `pcs.svg${i}.line3` && thirdTitleLine.trim() !== '';
                   const descriptionStartY = hasThirdTitleLine ? 185 : 150;
 
                   return (
-                    <div key={i} className="col-span-1" style={{ marginTop: i === 2 ? '65px' : i === 3 ? '130px' : i === 4 ? '-110px' : i === 5 ? '-45px' : i === 6 ? '20px' : i === 7 ? '-86px' : i === 8 ? '-21px' : '0' }}>
+                    <div key={i} className="col-span-1" style={{ marginTop: i === 2 ? '65px' : i === 3 ? '130px' : i === 4 ? '-110px' : i === 5 ? '-45px' : i === 6 ? '20px' : i === 7 ? '-86px' : i === 8 ? '-21px' : i === 9 ? '44px' : '0' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">
                       <path d="M341.007 0.5C352.778 0.500198 362.317 10.0574 362.317 21.8457V48.5039C362.318 60.3575 371.912 69.9714 383.752 69.9717H399.392C411.264 69.9717 420.887 79.609 420.888 91.502V354.364C420.888 367.288 410.427 377.761 397.528 377.761H271.695C260.023 377.761 250.561 368.285 250.561 356.593V331.591H250.552C250.287 319.899 240.739 310.5 229 310.5H228.998L23.3887 311.499C10.7482 311.498 0.5 301.236 0.5 288.573V24.8965C0.500217 11.9732 10.9583 1.5 23.8594 1.5H23.8613L341.007 0.5Z" stroke="#274B41"/>
                       <text className="titulos" x="23" y="72" fontSize="35" fontWeight="900" fill="#274B41">{t(`pcs.svg${i}.line1`)}</text>
@@ -134,8 +140,8 @@ export default function PCS() {
                       <text className="botao" x="23" y={descriptionStartY + 75} fontSize="20" fontWeight="400" fill="#008C79">{t(`pcs.svg${i}.desc4`)}</text>
                       {(i === 7 || i === 8) && <text className="botao" x="23" y={descriptionStartY + 100} fontSize="20" fontWeight="400" fill="#008C79">{t(`pcs.svg${i}.desc5`)}</text>}
 
-                      <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(i - 1)}/>
-                      <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i - 1)}>{t('saibamais')}</text>
+                      <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(index)}/>
+                      <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(index)}>{t('saibamais')}</text>
 
                     </svg>
                   </div>
@@ -146,7 +152,7 @@ export default function PCS() {
               {/* Mobile Carousel */}
               <div className="lg:hidden mt-8">
                 <Swiper modules={[Navigation]} onSwiper={(swiper) => { solutionsSwiperRef.current = swiper; }} onSlideChange={(swiper) => setActiveSolutionSlide(swiper.activeIndex)} spaceBetween={16} slidesPerView={1} className="w-full">
-                  {[0,1,2,3,4,5,6,7].map((i) => (
+                  {solutionsData.map((_, i) => (
                     <SwiperSlide key={i}>
                       <div className="px-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">
@@ -160,16 +166,13 @@ export default function PCS() {
                           <text className="botao" x="23" y="260" fontSize="20" fontWeight="400" fill="#008C79">{t(`pcs.svg${i+1}.desc4`)}</text>
                           {(i === 6 || i === 7) && <text className="botao" x="23" y="285" fontSize="20" fontWeight="400" fill="#008C79">{t(`pcs.svg${i+1}.desc5`)}</text>}
                           <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(i)}/>
-                          <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
+                          <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
                         </svg>
                       </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
-                <div className="flex gap-4 mt-4 justify-center pl-[60px]">
-                  <button onClick={() => solutionsSwiperRef.current?.slidePrev()} className="transition-opacity rotate-180" style={{ opacity: activeSolutionSlide === 0 ? 0.6 : 1 }}><img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px]" /></button>
-                  <button onClick={() => solutionsSwiperRef.current?.slideNext()} className="transition-opacity" style={{ opacity: activeSolutionSlide === solutionsData.length - 1 ? 0.6 : 1 }}><img src={arrowSlide} alt="Next" className="w-[50px] h-[38px]" /></button>
-                </div>
+                <MobileCardNavigation swiperRef={solutionsSwiperRef} active={activeSolutionSlide} count={solutionsData.length} />
               </div>
             </div>
           </div>

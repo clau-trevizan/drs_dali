@@ -477,21 +477,71 @@ footer {
   .grupo-drs-svg text.botao {
     font-size: 20px !important;
   }
+  .pagina-grupo-drs > section:not(.page-banner) {
+    padding-bottom: 0 !important;
+  }
+  .pagina-grupo-drs > section:not(.page-banner):not(.page-banner + section) {
+    padding-top: 3rem !important;
+  }
+  .pagina-grupo-drs > section:last-of-type {
+    padding-bottom: 3rem !important;
+  }
+  .pagina-grupo-drs .group-copy p {
+    line-height: 1.5 !important;
+  }
+  .pagina-grupo-drs .mapa-section > .grid:first-child span {
+    margin-bottom: 2rem !important;
+  }
   /* Grupo DRS Section 8 mobile */
   .grupo-drs-section8-image-wrapper {
     margin-right: 0 !important;
-    padding-bottom: 50px;
+    padding-bottom: 2rem;
   }
   .grupo-drs-section8-image {
     max-width: 90%;
   }
-  /* Grupo DRS Section 13 mobile */
-  .grupo-drs-section13-bg {
-    background-image: url('/images/fundo_mobile.svg') !important;
-    padding: 0 1rem 0 3rem !important;
+  .pagina-grupo-drs .group-copy {
+    width: 100%;
+    padding-inline: 2rem 1rem;
+    overflow-wrap: anywhere;
   }
-  .grupo-drs-section13-arrows {
-    padding-left: 10px;
+  .pagina-grupo-drs .group-copy h3 {
+    font-size: clamp(24px, 7vw, 32px) !important;
+    line-height: 1.15 !important;
+  }
+  .pagina-grupo-drs .group-label,
+  .pagina-grupo-drs .mapa-section > .grid:first-child span {
+    margin-left: 2rem;
+    max-width: calc(100% - 3rem);
+  }
+  .group-panel {
+    position: relative;
+    margin-right: calc(50% - 50vw);
+    border-radius: 3rem 0 0 3rem;
+    background: #16493C;
+  }
+  .group-panel .swiper {
+    padding: 0 !important;
+    height: auto;
+  }
+  .group-panel .swiper-slide {
+    height: auto;
+    padding: 4rem 2rem;
+    overflow-wrap: anywhere;
+  }
+  .group-panel .swiper-slide p {
+    line-height: 1.5 !important;
+  }
+  .group-certifications::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background: #6DBEA8;
+    pointer-events: none;
   }
 }
 
@@ -603,6 +653,13 @@ RESPONSIVE STYLES FOR SCREENS < 1024px
   svg[viewBox] {
     max-width: 100%;
     height: auto;
+  }
+
+  /* Mobile panels extend past the viewBox on the side that meets the screen edge. */
+  svg.mobile-panel-svg {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
   }
 
   /* Footer adjustments */
@@ -811,6 +868,24 @@ html, body {
   max-width: 100vw;
 }
 
+/* Keep the banner gap on the following section, including on mobile. */
+.page-banner,
+.politica-section1 {
+  padding-bottom: 0 !important;
+}
+
+.page-banner + section,
+.politica-section2 {
+  padding-top: 3rem !important;
+}
+
+@media (max-width: 767px) {
+  .page-banner + section,
+  .politica-section2 {
+    padding-top: 2rem !important;
+  }
+}
+
 /* Política de Privacidade page styles */
 @media (min-width: 1024px) {
   .politica-section1 {
@@ -818,7 +893,6 @@ html, body {
   }
 
   .politica-section2 {
-    padding-top: 3rem;
     padding-bottom: 12rem;
   }
 
@@ -840,7 +914,6 @@ html, body {
   }
 
   .politica-section2 {
-    padding-top: 2rem;
     padding-bottom: 2rem;
   }
 }
@@ -981,14 +1054,7 @@ html, body {
   .mobile-padding-2 {
     padding: 0 !important;
   }
-  .mobile-padding-3 {
-    padding: 1.5rem 0rem 0rem 2rem !important;
-    height: 100%;
-  }
-  .margin-top-mobile {
-    margin-top: -100px !important;
-    margin-left: -110px !important;
-  }
+
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -1170,12 +1236,6 @@ html, body {
 
   .ingles .svg-desk-1 rect, .ingles .svg-desk-2 rect,  .ingles .svg-desk-3 rect {
     width: 450px;
-  }
-  .ingles text.botao.cursor-pointer {
-    transform: translateX(-7px);
-  }
-  .espanhol text.botao.cursor-pointer {
-    transform: translateX(6px);
   }
   .ingles .svg-team rect {
     width: 210px;

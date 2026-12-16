@@ -6,7 +6,7 @@ import imgTisSingle from '@/assets/img-tis-nova.png';
 import img360 from '@/assets/img-360.png';
 import cantoVerde from '@/assets/canto-verde.jpg';
 import flutuante2 from '@/assets/flutuante2.svg';
-import arrowSlide from '@/assets/arrow-slide.svg';
+import { MobileCardNavigation } from '@/components/ui/MobileCardNavigation';
 import { useState, useRef } from 'react';
 import { SolutionModal, SolutionModalData } from '@/components/ui/SolutionModal';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -54,8 +54,8 @@ export default function TIS() {
   return (
     <Layout>
     {/* Hero Section */}
-    <section className="relative overflow-hidden bg-background">
-    <div className="drs-container py-8 md:py-12">
+    <section className="page-banner relative overflow-hidden bg-background">
+    <div className="drs-container pt-8 md:pt-12">
     <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
     <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
     <img src={imgTis} alt="Thermo Integrated Services" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -72,12 +72,12 @@ export default function TIS() {
     </section>
 
     {/* Text Blocks + Image Section */}
-    <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+    <section className="!pb-0 bg-white overflow-hidden relative">
     <img src={flutuante2} alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-    <div className="flex flex-col gap-6 mb-12">
+    <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+    <div className="px-8 md:px-2 lg:px-0 flex flex-col gap-6 mb-12">
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('tis.text1')}</p>
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('tis.text2')}</p>
     </div>
@@ -88,7 +88,7 @@ export default function TIS() {
     </section>
 
     {/* Nossas Soluções Tag Section */}
-    <section className="py-8 bg-white">
+    <section className="!pt-12 lg:!pt-16 pb-8 bg-white">
     <div className="drs-container">
     <div className="grid grid-cols-12">
     <div className="col-span-12 lg:col-start-2 lg:col-span-10">
@@ -110,7 +110,7 @@ export default function TIS() {
       <text className="botao" x="23" y={280 - (isSpanish && i === 3 ? 25 : 0)} fontSize="20" fontWeight="400" fill="#008C79">{t(`tis.svg${i}.desc5`)}</text>
       <text className="botao" x="23" y={305 - (isSpanish && i === 3 ? 25 : 0)} fontSize="20" fontWeight="400" fill="#008C79">{t(`tis.svg${i}.desc6`)}</text>
       <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(i - 1)}/>
-      <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i - 1)}>{t('saibamais')}</text>
+      <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i - 1)}>{t('saibamais')}</text>
 
 
       </svg>
@@ -136,7 +136,7 @@ export default function TIS() {
       <text className="botao" x="23" y={280 - (isSpanish && i === 2 ? 25 : 0)} fontSize="20" fontWeight="400" fill="#008C79">{t(`tis.svg${i+1}.desc5`)}</text>
       <text className="botao" x="23" y={305 - (isSpanish && i === 2 ? 25 : 0)} fontSize="20" fontWeight="400" fill="#008C79">{t(`tis.svg${i+1}.desc6`)}</text>
       <rect x="269" y="325" width="135" height="41" rx="10" fill="#274B41" className="cursor-pointer hover:opacity-80" onClick={() => openModal(i)}/>
-      <text className="botao cursor-pointer" x="291" y="352" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
+      <text className="botao cursor-pointer" x="336.5" y="351" textAnchor="middle" fontSize="16" fontWeight="400" fill="#ffffff" onClick={() => openModal(i)}>{t('saibamais')}</text>
 
 
 
@@ -145,10 +145,7 @@ export default function TIS() {
       </SwiperSlide>
     ))}
     </Swiper>
-    <div className="flex gap-4 mt-4 justify-center pl-[60px]">
-    <button onClick={() => solutionsSwiperRef.current?.slidePrev()} className="transition-opacity rotate-180" style={{ opacity: activeSolutionSlide === 0 ? 0.6 : 1 }}><img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px]" /></button>
-    <button onClick={() => solutionsSwiperRef.current?.slideNext()} className="transition-opacity" style={{ opacity: activeSolutionSlide === solutionsData.length - 1 ? 0.6 : 1 }}><img src={arrowSlide} alt="Next" className="w-[50px] h-[38px]" /></button>
-    </div>
+    <MobileCardNavigation swiperRef={solutionsSwiperRef} active={activeSolutionSlide} count={solutionsData.length} />
     </div>
     </div>
     </div>

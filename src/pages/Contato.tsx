@@ -77,8 +77,8 @@ export default function Contato() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-background">
-        <div className="drs-container py-8 md:py-12">
+      <section className="page-banner relative overflow-hidden bg-background">
+        <div className="drs-container pt-8 md:pt-12">
           <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
             <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
               <img src={heroContato} alt="Contato DRS" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -95,7 +95,7 @@ export default function Contato() {
       </section>
 
       {/* Links Section */}
-      <section className="py-8 md:py-16 lg:py-24 bg-background overflow-hidden relative">
+      <section className="pb-8 md:pb-16 lg:pb-24 bg-background overflow-hidden relative">
         <img src={flutuante2} alt="" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
         <div className="drs-container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start">

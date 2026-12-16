@@ -26,7 +26,7 @@ export function DRS360Section({
   buttonLink = '/drs-360',
   className,
   imageSrc,
-  imageAlt = 'DRS 360 - Saiba mais',
+  imageAlt,
   showTitle = true,
   hasLink = true,
   uppercaseTag = false,
@@ -38,6 +38,7 @@ export function DRS360Section({
   const bannerByLang = { pt: drs360Banner, en: drs360BannerEn, es: drs360BannerEs };
   const bannerImage = imageSrc || bannerByLang[language] || drs360Banner;
 
+  const bannerAlt = imageAlt ?? t('home.drs360section.alt');
   const displayTagText = tagText || t('home.drs360section.tag');
   const displayTitle = title || t('home.drs360section.title');
 
@@ -100,7 +101,7 @@ export function DRS360Section({
               <Link to={buttonLink} className="block">
                 <img
                   src={bannerImage}
-                  alt={imageAlt}
+                  alt={bannerAlt}
                   className="h-auto"
                   style={{ maxWidth: '95%' }}
                 />
@@ -108,7 +109,7 @@ export function DRS360Section({
             ) : (
               <img
                 src={bannerImage}
-                alt={imageAlt}
+                alt={bannerAlt}
                 className="h-auto"
                 style={{ maxWidth: '95%' }}
               />

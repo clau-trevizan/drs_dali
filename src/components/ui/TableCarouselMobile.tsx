@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
-import arrowSlide from '@/assets/arrow-slide.svg';
+import { MobileCardNavigation } from './MobileCardNavigation';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -41,41 +41,10 @@ export function TableCarouselMobile({ images, className = '' }: TableCarouselMob
           </SwiperSlide>
         ))}
       </Swiper>
-      
-      <div className={`${navHidden ? 'hidden' : ''}`}>
-      {/* Slide indicator */}
-      <div className="flex justify-center gap-2 mt-4">
-        {images.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => swiperRef.current?.slideTo(index)}
-            className="h-2 rounded-full transition-all"
-            style={{ 
-              backgroundColor: activeSlide === index ? '#274B41' : '#D9D9D9',
-              width: activeSlide === index ? '24px' : '8px'
-            }}
-          />
-        ))}
-      </div>
-      
-      {/* Navigation Arrows */}
-      <div className="flex gap-4 mt-4 justify-center pl-[60px]">
-        <button 
-          onClick={() => swiperRef.current?.slidePrev()}
-          className="transition-opacity rotate-180"
-          style={{ opacity: activeSlide === 0 ? 0.6 : 1 }}
-        >
-          <img src={arrowSlide} alt="Anterior" className="w-[50px] h-[38px]" />
-        </button>
-        <button 
-          onClick={() => swiperRef.current?.slideNext()}
-          className="transition-opacity"
-          style={{ opacity: activeSlide === totalSlides - 1 ? 0.6 : 1 }}
-        >
-          <img src={arrowSlide} alt="Próximo" className="w-[50px] h-[38px]" />
-        </button>
-      </div>
-      </div>
+
+      {!navHidden && (
+        <MobileCardNavigation swiperRef={swiperRef} active={activeSlide} count={totalSlides} />
+      )}
     </div>
   );
 }

@@ -6,7 +6,8 @@ import flutuante2 from '@/assets/flutuante2.svg';
 import flutuante3 from '@/assets/flutante3.svg';
 import arrowSlide from '@/assets/arrow-slide.svg';
 import imgSlide from '@/assets/img-slide.png';
-import { useState, useRef } from 'react';
+import { MobileCardNavigation } from '@/components/ui/MobileCardNavigation';
+import { useState, useRef, useEffect } from 'react';
 import { SolutionModal, SolutionModalData } from '@/components/ui/SolutionModal';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, EffectCreative } from 'swiper/modules';
@@ -20,7 +21,7 @@ import { DRS360Section } from '@/components/sections';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export default function GrupoDRS() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedSolution, setSelectedSolution] = useState<SolutionModalData | null>(null);
   const benefitsCarouselRef = useRef<SwiperType | null>(null);
@@ -38,11 +39,17 @@ export default function GrupoDRS() {
   const [dupNavHidden, setDupNavHidden] = useState(false);
   const [certNavHidden, setCertNavHidden] = useState(false);
 
+  useEffect(() => {
+    for (const swiper of [missaoCarouselRef.current, swiperRef.current]) {
+      if (swiper?.params.autoHeight) swiper.updateAutoHeight();
+    }
+  }, [language]);
+
   return (
     <Layout mainClassName="pagina-grupo-drs">
     {/* Section 1: Hero Section */}
-    <section className="relative overflow-hidden bg-background">
-    <div className="drs-container py-8 md:py-12">
+    <section className="page-banner relative overflow-hidden bg-background">
+    <div className="drs-container pt-8 md:pt-12">
     <div className="flex flex-col lg:flex-row gap-0 items-stretch min-h-[300px]">
     <div className="relative w-full lg:w-1/2 lg:min-w-0" style={{ position: 'relative', zIndex: 1 }}>
     <img src={imgGrupo} alt="Grupo DRS" className="block w-full h-auto min-h-[200px] rounded-t-[24px] lg:rounded-t-none lg:rounded-l-[32px] lg:rounded-tl-[40px] lg:rounded-bl-[40px]" />
@@ -60,12 +67,12 @@ export default function GrupoDRS() {
     </section>
 
     {/* Section 2: Text Blocks Section */}
-    <section className="py-8 md:py-16 bg-white overflow-hidden relative padding-bottom-0">
+    <section className="!pb-0 bg-white overflow-hidden relative">
     <img src={flutuante2} alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: 0, top: '80px', width: '200px', height: 'auto' }} />
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-7" style={{ marginBottom: '6.5rem' }}>
-    <div className="flex flex-col gap-6">
+    <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+    <div className="group-copy flex flex-col gap-6">
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('grupo.text1')}</p>
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('grupo.text2')}</p>
     <p style={{ color: '#000', fontSize: '20px', fontWeight: 400, lineHeight: '1.5' }}>{t('grupo.text3')}</p>
@@ -77,11 +84,11 @@ export default function GrupoDRS() {
     </section>
 
     {/* Section 3: Impacto e Capacidade Carousel Section */}
-    <section className="py-8 bg-white">
+    <section className="!pt-12 lg:!pt-16 pb-8 bg-white">
     <div className="drs-container">
     <div className="grid grid-cols-12">
     <div className="col-span-12 lg:col-start-2 lg:col-span-10">
-    <span style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#69C0AC', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase', marginLeft: '10%' }}>{t('grupo.impact.tag')}</span>
+    <span className="group-label lg:ml-[10%]" style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#69C0AC', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase' }}>{t('grupo.impact.tag')}</span>
     </div>
     <div className="col-span-12">
     <div className="relative mt-8">
@@ -118,31 +125,33 @@ export default function GrupoDRS() {
     {/* Section 4: Missão, Visão e Valores Section */}
     <section className="py-8 md:py-12 bg-white">
     <div className="drs-container">
-    <div className="grid grid-cols-12 gap-8 items-center">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-5 relative min-h-[470px] lg:min-h-[550px] flex flex-wrap justify-center items-center p-[4rem_1rem_4rem_2rem] lg:p-0 carousel-container-offset">
-    <div className="absolute inset-0 lg:hidden" style={{ backgroundImage: 'url(/images/fundo_mobile_modificado.svg)', backgroundPosition: 'top left', backgroundRepeat: 'no-repeat', backgroundSize: 'cover' }}></div>
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+    <div className="col-span-12 lg:col-start-3 lg:col-span-5 relative max-lg:w-full lg:min-h-[550px] lg:flex flex-wrap justify-center items-center carousel-container-offset">
+    <div className="group-panel lg:contents">
     <div className="absolute inset-0 hidden lg:block" style={{ backgroundImage: 'url(/images/fundo2-modificado.svg)', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundSize: 'contain' }}></div>
-    <Swiper modules={[Navigation, EffectCreative]} effect="creative" creativeEffect={{ prev: { translate: [0, 0, 0], opacity: 0 }, next: { translate: [0, 0, 0], opacity: 0 } }} onSwiper={(swiper) => { missaoCarouselRef.current = swiper; setMissaoNavHidden(swiper.isLocked); }} onResize={(swiper) => setMissaoNavHidden(swiper.isLocked)} onSlideChange={(swiper) => setMissaoActiveSlide(swiper.activeIndex)} spaceBetween={24} slidesPerView={1} className="drs360-swiper h-full w-full mt-0 lg:mt-[-100px] relative z-10">
+    <Swiper breakpoints={{ 0: { autoHeight: true }, 1024: { autoHeight: false } }} modules={[Navigation, EffectCreative]} effect="creative" creativeEffect={{ prev: { translate: [0, 0, 0], opacity: 0 }, next: { translate: [0, 0, 0], opacity: 0 } }} onSwiper={(swiper) => { missaoCarouselRef.current = swiper; setMissaoNavHidden(swiper.isLocked); }} onResize={(swiper) => setMissaoNavHidden(swiper.isLocked)} onSlideChange={(swiper) => setMissaoActiveSlide(swiper.activeIndex)} spaceBetween={24} slidesPerView={1} className="drs360-swiper h-full w-full mt-0 lg:mt-[-100px] relative z-10">
     <SwiperSlide>
-    <div className="h-full flex flex-col p-4 lg:p-0">
+    <div className="lg:h-full flex flex-col">
     <h3 className="mb-4 text-[24px] md:text-[28px] lg:text-[35px] leading-[30px] md:leading-[35px] lg:leading-[40px]" style={{ color: '#FFF', fontWeight: 900 }}>{t('grupo.missao.title')}</h3>
     <p className="text-[16px] md:text-[18px] lg:text-[16px] leading-[22px] md:leading-[24px] lg:leading-[25px]" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.missao.text')}</p>
     </div>
     </SwiperSlide>
     <SwiperSlide>
-    <div className="h-full flex flex-col p-4 lg:p-0">
+    <div className="lg:h-full flex flex-col">
     <h3 className="mb-4 text-[24px] md:text-[28px] lg:text-[35px] leading-[30px] md:leading-[35px] lg:leading-[40px]" style={{ color: '#FFF', fontWeight: 900 }}>{t('grupo.visao.title')}</h3>
     <p className="text-[16px] md:text-[18px] lg:text-[16px] leading-[22px] md:leading-[24px] lg:leading-[25px]" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.visao.text')}</p>
     </div>
     </SwiperSlide>
     </Swiper>
-    <div className={`flex gap-4 mt-[120px] lg:mt-4 lg:absolute lg:bottom-12 lg:left-16 justify-center lg:justify-start relative z-10 pl-0 lg:pl-[60px] ml-[-90px] lg:ml-0 ${missaoNavHidden ? 'hidden' : ''}`}>
+    </div>
+    <div className="lg:hidden">{!missaoNavHidden && <MobileCardNavigation swiperRef={missaoCarouselRef} active={missaoActiveSlide} count={2} />}</div>
+    <div className={`hidden lg:mt-4 lg:absolute lg:bottom-12 lg:left-16 lg:justify-start z-10 lg:pl-[60px] gap-4 ${missaoNavHidden ? '' : 'lg:flex'}`}>
     <button onClick={() => missaoCarouselRef.current?.slidePrev()} className="transition-opacity rotate-180" style={{ opacity: missaoActiveSlide === 0 ? 0.6 : 1 }}><img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px] lg:w-[66px] lg:h-[50px]" /></button>
     <button onClick={() => missaoCarouselRef.current?.slideNext()} className="transition-opacity" style={{ opacity: missaoActiveSlide === 1 ? 0.6 : 1 }}><img src={arrowSlide} alt="Next" className="w-[50px] h-[38px] lg:w-[66px] lg:h-[50px]" /></button>
     </div>
     </div>
-    <div className="col-span-12 lg:col-span-4 lg:flex justify-center h-full pb-4 lg:pb-[70px]">
-    <div className="col-span-12 lg:col-start-2 lg:col-span-9 mt-8" style={{ paddingLeft: '0px' }}>
+    <div className="group-copy col-span-12 lg:col-span-4 lg:flex justify-center h-full lg:pb-[70px]">
+    <div className="col-span-12 lg:col-start-2 lg:col-span-9 lg:mt-8" style={{ paddingLeft: '0px' }}>
     <h3 style={{ color: '#000', fontSize: '35px', fontStyle: 'normal', fontWeight: 900, lineHeight: '40px', marginBottom: '24px', textAlign: 'left' }}>{t('grupo.valores.title')}</h3>
     <ul style={{ listStyleType: 'disc', paddingLeft: '20px', color: '#000', fontSize: '16px', fontWeight: 400, lineHeight: '28px', textAlign: 'left' }}>
     <li><strong>{t('grupo.valor1.title')}</strong> – {t('grupo.valor1.desc')}</li>
@@ -162,8 +171,8 @@ export default function GrupoDRS() {
     <img src={flutuante3} alt="Decorativo" className="hidden md:block animate-float" style={{ position: 'absolute', left: '55%', top: '10px', width: '420px', height: 'auto', zIndex: 0 }} />
     <div className="drs-container relative" style={{ zIndex: 1 }}>
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
-    <p style={{ color: '#000', fontSize: '40px', fontStyle: 'normal', fontWeight: 900, lineHeight: '45px', marginBottom: '60px' }}>{t('grupo.tagline')}</p>
+    <div className="group-copy col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
+    <p className="lg:mb-[60px]" style={{ color: '#000', fontSize: '40px', fontStyle: 'normal', fontWeight: 900, lineHeight: '45px' }}>{t('grupo.tagline')}</p>
     </div>
     </div>
     </div>
@@ -173,7 +182,7 @@ export default function GrupoDRS() {
     <section className="py-8 bg-white">
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
+    <div className="group-copy col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
     <h3 style={{ color: '#000', fontSize: '30px', fontStyle: 'normal', fontWeight: 900, lineHeight: '30px', marginBottom: '16px' }}>{t('grupo.diferencial.title')}</h3>
     <p style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '20px' }}>{t('grupo.diferencial.desc')}</p>
     </div>
@@ -184,9 +193,9 @@ export default function GrupoDRS() {
     {/* Section 7: Duplicated Carousel */}
     <section className="py-8 bg-white">
     <div className="drs-container">
-    <div className="grid grid-cols-12 gap-8 items-center">
-    <div className="col-span-12 grupo-drs-section7-carousel">
-    <div className="relative mt-8">
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-center">
+    <div className="w-full col-span-12 grupo-drs-section7-carousel">
+    <div className="relative lg:mt-8">
     <Swiper modules={[Navigation, Pagination]} onSwiper={(swiper) => { duplicatedCarouselRef.current = swiper; setDupNavHidden(swiper.isLocked); setDupPages(swiper.snapGrid.length); }} onResize={(swiper) => { setDupNavHidden(swiper.isLocked); setDupPages(swiper.snapGrid.length); }} onSlideChange={(swiper) => { setDuplicatedActiveSlide(swiper.snapIndex); }} spaceBetween={24} slidesPerView={3} slidesPerGroup={3} className="benefits-carousel-duplicated" breakpoints={{ 0: { slidesPerView: 1, slidesPerGroup: 1 }, 768: { slidesPerView: 2, slidesPerGroup: 2 }, 1024: { slidesPerView: 3, slidesPerGroup: 3 } }}>
     {[1,2,3].map((i, idx) => (
       <SwiperSlide key={idx}>
@@ -244,7 +253,7 @@ export default function GrupoDRS() {
     </svg>
     </div>
     <div className="block lg:hidden col-span-12">
-    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="w-full h-auto">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 408 713" fill="none" className="mobile-panel-svg w-full h-auto">
     <path d="M56.1159 655.315L56.1121 685.886C56.1121 700.819 44.0226 712.922 29.1075 712.922H-14.2189C-30.6643 712.922 -44 699.574 -44 683.106L-44 114.169C-44 98.9857 -31.7099 86.6802 -16.5447 86.6802H2.97623C17.4098 86.6802 29.1075 74.9651 29.1075 60.5184V27.2567C29.1075 12.2046 41.2941 0 56.3324 0L378.218 9.44393e-05C394.664 9.44393e-05 408 13.3482 408 29.8165L408 599.77C408 615.914 394.929 629 378.804 629L210.385 629H82.4003C67.8846 629 56.1159 640.782 56.1159 655.315Z" fill="#F39325"></path>
     <text className="titulos" x="40" y="120" fontSize="30" fontWeight="900" fill="#000000">{t('grupo.nossotime.title')}</text>
     <foreignObject x="40" y="150" width="360" height="100%">
@@ -265,7 +274,7 @@ export default function GrupoDRS() {
     <section className="bg-white" style={{ paddingTop: '4rem', paddingBottom: '0rem' }}>
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
+    <div className="group-copy col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
     <h3 style={{ color: '#000', fontSize: '40px', fontStyle: 'normal', fontWeight: 900, lineHeight: '45px', marginBottom: '24px' }}>{t('grupo.ondeatuamos')}</h3>
     <p style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '25px' }}>{t('grupo.ondeatuamos.desc')}</p>
     </div>
@@ -277,7 +286,7 @@ export default function GrupoDRS() {
     <section className="py-8 bg-white">
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
+    <div className="group-copy col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
     <p style={{ color: '#000', fontSize: '40px', fontStyle: 'normal', fontWeight: 900, lineHeight: '45px' }}>{t('grupo.nossaatuacao')}</p>
     </div>
     </div>
@@ -289,7 +298,7 @@ export default function GrupoDRS() {
     <div className="drs-container">
     <div className="grid grid-cols-12">
     <div className="col-span-12">
-    <div className="grid grid-cols-12 gap-6 mt-8">
+    <div className="grid grid-cols-12 gap-y-6 lg:gap-6 lg:mt-8">
     {[1,2,3].map((i) => (
       <div key={i} className="col-span-12 md:col-span-6 lg:col-span-4">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">
@@ -314,7 +323,7 @@ export default function GrupoDRS() {
     <section className="bg-white" style={{ paddingTop: '30px', paddingBottom: '4rem' }}>
     <div className="drs-container">
     <div className="grid grid-cols-12">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
+    <div className="group-copy col-span-12 lg:col-start-3 lg:col-span-8" style={{ textAlign: 'left' }}>
     <p style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '25px', marginBottom: '32px' }}>{t('grupo.drs360.platform')}</p>
     <a href="/solucoes" className="drs-btn inline-flex items-center gap-2">
     <ArrowIcon className="w-5 h-4" />
@@ -326,45 +335,47 @@ export default function GrupoDRS() {
     </section>
 
     <div className="relative bg-white">
-    <img src="/images/flutuante4.svg" alt="Decorativo" className="hidden md:block animate-float" style={{ position: 'absolute', right: '10%', top: '-50px', width: '250px', height: 'auto', zIndex: 10 }} />
+    <img src="/images/flutuante4.svg" alt="Decorativo" className="hidden lg:block animate-float" style={{ position: 'absolute', right: '10%', top: '-50px', width: '250px', height: 'auto', zIndex: 10 }} />
     </div>
 
     {/* Section: Certificações e Conformidades */}
     <section className="py-8 md:py-12 bg-background">
     <div className="drs-container">
-    <div className="grid grid-cols-12 gap-8 items-center">
-    <div className="col-span-12 lg:col-start-3 lg:col-span-5 relative min-h-[470px] lg:min-h-[550px] flex flex-wrap justify-center items-center p-[4rem_1rem_4rem_2rem] lg:p-0 carousel-container-offset mobile-padding-3">
-    <div className="absolute inset-0 lg:hidden grupo-drs-section13-bg" style={{ backgroundImage: 'url(/images/fundo_mobile.svg)', backgroundPosition: 'top left', backgroundRepeat: 'no-repeat', backgroundSize: '100%' }}></div>
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-center">
+    <div className="col-span-12 lg:col-start-3 lg:col-span-5 relative max-lg:w-full lg:min-h-[550px] lg:flex flex-wrap justify-center items-center carousel-container-offset">
+    <div className="group-panel group-certifications lg:contents">
     <div className="absolute inset-0 hidden lg:block" style={{ backgroundImage: 'url(/images/fundo2.svg)', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundSize: 'contain' }}></div>
-    <Swiper modules={[Navigation, EffectCreative]} effect="creative" creativeEffect={{ prev: { translate: [0, 0, 0], opacity: 0 }, next: { translate: [0, 0, 0], opacity: 0 } }} onSwiper={(swiper) => { swiperRef.current = swiper; setCertNavHidden(swiper.isLocked); }} onResize={(swiper) => setCertNavHidden(swiper.isLocked)} onSlideChange={(swiper) => setCertActiveSlide(swiper.activeIndex)} spaceBetween={24} slidesPerView={1} className="drs360-swiper h-full w-full mt-0 lg:mt-[-100px] relative z-10">
+    <Swiper breakpoints={{ 0: { autoHeight: true }, 1024: { autoHeight: false } }} modules={[Navigation, EffectCreative]} effect="creative" creativeEffect={{ prev: { translate: [0, 0, 0], opacity: 0 }, next: { translate: [0, 0, 0], opacity: 0 } }} onSwiper={(swiper) => { swiperRef.current = swiper; setCertNavHidden(swiper.isLocked); }} onResize={(swiper) => setCertNavHidden(swiper.isLocked)} onSlideChange={(swiper) => setCertActiveSlide(swiper.activeIndex)} spaceBetween={24} slidesPerView={1} className="drs360-swiper h-full w-full mt-0 lg:mt-[-100px] relative z-10">
     <SwiperSlide>
-    <div className="h-full flex flex-col p-4 lg:p-0">
+    <div className="lg:h-full flex flex-col">
     <h3 className="mb-4 text-[24px] md:text-[28px] lg:text-[35px] leading-[30px] md:leading-[35px] lg:leading-[40px]" style={{ color: '#FFF', fontWeight: 900 }}>{t('grupo.cert.title')}</h3>
     <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] lg:leading-[25px] mb-4" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.cert.subtitle')}</p>
     <p className="text-[14px] md:text-[15px] lg:text-[16px] leading-[20px] md:leading-[21px] lg:leading-[22px]" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.cert.desc')}</p>
     </div>
     </SwiperSlide>
     <SwiperSlide>
-    <div className="h-full flex flex-col p-4 lg:p-0">
+    <div className="lg:h-full flex flex-col">
     <h3 className="mb-4 text-[24px] md:text-[28px] lg:text-[35px] leading-[30px] md:leading-[35px] lg:leading-[40px]" style={{ color: '#FFF', fontWeight: 900 }}>{t('grupo.cert2.title')}</h3>
-    <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] lg:leading-[25px] mb-4" style={{ color: '#69C0AC', fontWeight: 400 }}></p>
+    <div className="hidden lg:block mb-4" />
     <p className="text-[14px] md:text-[15px] lg:text-[16px] leading-[20px] md:leading-[21px] lg:leading-[22px]" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.cert2.desc')}</p>
     </div>
     </SwiperSlide>
     <SwiperSlide>
-    <div className="h-full flex flex-col p-4 lg:p-0">
+    <div className="lg:h-full flex flex-col">
     <h3 className="mb-4 text-[24px] md:text-[28px] lg:text-[35px] leading-[30px] md:leading-[35px] lg:leading-[40px]" style={{ color: '#FFF', fontWeight: 900 }}>{t('grupo.cert3.title')}</h3>
     <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] lg:leading-[25px] mb-4" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.cert3.subtitle')}</p>
     <p className="text-[14px] md:text-[15px] lg:text-[16px] leading-[20px] md:leading-[21px] lg:leading-[22px]" style={{ color: '#69C0AC', fontWeight: 400 }}>{t('grupo.cert3.desc')}</p>
     </div>
     </SwiperSlide>
     </Swiper>
-    <div className={`flex gap-4 mt-[120px] lg:mt-4 lg:absolute lg:bottom-12 lg:left-16 justify-center lg:justify-start relative z-10 pl-0 lg:pl-[60px] ml-[-90px] lg:ml-0 grupo-drs-section13-arrows margin-top-mobile ${certNavHidden ? 'hidden' : ''}`}>
+    </div>
+    <div className="lg:hidden">{!certNavHidden && <MobileCardNavigation swiperRef={swiperRef} active={certActiveSlide} count={3} />}</div>
+    <div className={`hidden lg:mt-4 lg:absolute lg:bottom-12 lg:left-16 lg:justify-start z-10 lg:pl-[60px] gap-4 grupo-drs-section13-arrows margin-top-mobile ${certNavHidden ? '' : 'lg:flex'}`}>
     <button onClick={() => swiperRef.current?.slidePrev()} className="transition-opacity rotate-180" style={{ opacity: certActiveSlide === 0 ? 0.6 : 1 }}><img src={arrowSlide} alt="Previous" className="w-[50px] h-[38px] lg:w-[66px] lg:h-[50px]" /></button>
     <button onClick={() => swiperRef.current?.slideNext()} className="transition-opacity" style={{ opacity: certActiveSlide === 2 ? 0.6 : 1 }}><img src={arrowSlide} alt="Next" className="w-[50px] h-[38px] lg:w-[66px] lg:h-[50px]" /></button>
     </div>
     </div>
-    <div className="col-span-12 lg:col-span-3 hidden lg:flex justify-center h-full pb-4 lg:pb-[70px]">
+    <div className="col-span-12 lg:col-span-3 hidden lg:flex justify-center h-full lg:pb-[70px]">
     <img src="/images/certificacoes-nova.png" alt={t('grupo.cert.title')} className="rounded-3xl self-end" style={{ maxWidth: '90%' }} />
     </div>
     </div>

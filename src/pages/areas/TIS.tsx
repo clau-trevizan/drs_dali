@@ -95,7 +95,7 @@ export default function TIS() {
     <span style={{ color: '#274B41', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#69C0AC', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase' }}>{t('tis.solutions.tag')}</span>
 
     {/* Desktop Grid */}
-    <div className="hidden lg:grid grid-cols-3 gap-6 mt-8">
+    <div className="hidden lg:grid grid-cols-3 items-start gap-6 mt-[60px]">
     {[1,2,3].map((i) => (
       <div key={i} className="col-span-1" style={{ marginTop: i === 2 ? '65px' : i === 3 ? '130px' : '0' }}>
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">

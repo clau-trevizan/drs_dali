@@ -174,7 +174,7 @@ export default function CTS() {
               </span>
 
               {/* 6 Solution Blocks Grid - Desktop */}
-              <div className="hidden lg:grid grid-cols-3 gap-6 mt-8">
+              <div className="hidden lg:grid grid-cols-3 items-start gap-6 mt-[60px]">
                 {/* Block 1 - Fornecimento de medicamentos */}
                 <div className="col-span-1">
                   <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">

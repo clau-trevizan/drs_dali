@@ -72,7 +72,7 @@ export default function Solucoes() {
       </section>
 
       {/* CTS Section */}
-      <section className="!pt-12 lg:!pt-4 pb-16 bg-white relative">
+      <section className="!pt-12 lg:!pt-20 pb-16 bg-white relative">
         <div className="drs-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">

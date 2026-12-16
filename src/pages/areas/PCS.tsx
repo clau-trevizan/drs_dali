@@ -120,7 +120,7 @@ export default function PCS() {
               <span style={{ color: '#274B41', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#69C0AC', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase' }}>{t('pcs.solutions.tag')}</span>
 
               {/* Solution Blocks Grid - Desktop */}
-              <div className="hidden lg:grid grid-cols-3 gap-6 mt-8">
+              <div className="hidden lg:grid grid-cols-3 items-start gap-6 mt-[60px]">
                 {solutionsData.map((_, index) => {
                   const i = index + 1;
                   const thirdTitleLine = t(`pcs.svg${i}.line3`);

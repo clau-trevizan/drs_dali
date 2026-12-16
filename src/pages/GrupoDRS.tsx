@@ -91,7 +91,7 @@ export default function GrupoDRS() {
     <span className="group-label lg:ml-[10%]" style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#69C0AC', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase' }}>{t('grupo.impact.tag')}</span>
     </div>
     <div className="col-span-12">
-    <div className="relative mt-8">
+    <div className="relative mt-8 lg:mt-[60px]">
     <Swiper modules={[Navigation, Pagination]} onSwiper={(swiper) => { benefitsCarouselRef.current = swiper; setImpactPages(swiper.snapGrid.length); setImpactNavHidden(swiper.isLocked); }} onResize={(swiper) => { setImpactPages(swiper.snapGrid.length); setImpactNavHidden(swiper.isLocked); }} onSlideChange={(swiper) => { setActiveSlide(swiper.snapIndex); }} spaceBetween={24} slidesPerView={3} slidesPerGroup={3} className="benefits-carousel" breakpoints={{ 0: { slidesPerView: 1, slidesPerGroup: 1 }, 768: { slidesPerView: 2, slidesPerGroup: 2 }, 1024: { slidesPerView: 3, slidesPerGroup: 3 } }}>
     {[1,2,3,4,5,6,7].map((i, idx) => (
       <SwiperSlide key={idx}>

@@ -117,7 +117,7 @@ export default function DRS360() {
     <span style={{ color: '#000', fontSize: '20px', fontStyle: 'normal', fontWeight: 400, lineHeight: '40px', borderRadius: '30px', background: '#F39325', padding: '3px 30px', display: 'inline-block', textTransform: 'uppercase' }}>{t('drs360.funcionalidades')}</span>
 
     {/* Desktop: 6 Solution Blocks Grid */}
-    <div className="hidden lg:grid grid-cols-12 gap-6 mt-8">
+    <div className="hidden lg:grid grid-cols-12 items-start gap-6 mt-[60px]">
     {/* Block 1 */}
     <div className="col-span-12 md:col-span-6 lg:col-span-4">
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 422 379" fill="none">
